@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wedding Invitation</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&amp;family=DM+Sans:wght@300;400;500&amp;family=Italianno&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}html{scroll-behavior:smooth}
+.w{font-family:'DM Sans',sans-serif;font-weight:300;color:#514044;background:#fffaf4;overflow:hidden;position:relative}
+.sf{font-family:'Cormorant Garamond',Georgia,serif}.sc{font-family:'Italianno',cursive}
+.eb{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#8a6a2c;font-weight:400}
+.sec{position:relative;padding:96px 7vw;text-align:center;overflow:hidden}
+.in{max-width:1000px;margin:auto;position:relative}
+.ti{font:500 clamp(2.5rem,6vw,4.4rem)/1 'Cormorant Garamond',serif;color:#754c50;margin:14px 0 18px}
+.cp{max-width:560px;margin:0 auto;color:#7a696c;line-height:1.9;font-size:15px}
+.fr{border:1px solid #b99a61;outline:1px solid #d6bd91;outline-offset:6px;background:rgba(255,250,244,.7)}
+.bt{font-family:'DM Sans',sans-serif;min-height:48px;padding:0 24px;border:1px solid #b99a61;background:transparent;color:#754c50;font-size:12px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:.25s}
+.bt:hover{background:#b99a61;color:#fff;border-color:#b99a61}
+.bp{background:#754c50;color:#fff8ed;border-color:#754c50}
+.rise{animation:up .9s ease both}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.sec .in{animation:up both linear;animation-timeline:view();animation-range:entry 0% entry 45%}}
+.petal{position:absolute;top:-30px;z-index:3;width:13px;height:17px;border-radius:150% 0 150% 0;background:linear-gradient(135deg,#f7c4cb,#e99aa8);opacity:.65;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0)}50%{transform:translateY(50vh) rotate(200deg) translateX(26px)}100%{transform:translateY(105vh) rotate(400deg) translateX(-20px)}}
+.sp{position:absolute;width:11px;height:11px;background:#c9a76b;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 3s ease-in-out infinite;pointer-events:none}
+@keyframes tw{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:1;transform:scale(1.1)}}
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:6px 5vw;background:rgba(255,250,244,.95);border-bottom:1px solid #e3d2ad;flex-wrap:wrap}
+.nl{display:flex;gap:6px;flex-wrap:wrap}
+.nl a{min-height:44px;display:inline-flex;align-items:center;padding:0 10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b5256;text-decoration:none}
+.mb{display:none;min-height:44px;min-width:44px;border:0;background:none;color:#754c50;font-size:24px;cursor:pointer}
+@media(max-width:800px){.mb{display:block}.nl{display:none;width:100%;flex-direction:column;align-items:center;padding-bottom:10px}.nl.show{display:flex}}
+.sl{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:transparent;margin:0}
+.sl::-webkit-slider-runnable-track{height:48px;border-radius:24px;background:linear-gradient(90deg,#e8d3a0,#fffaf4);border:1px solid #b99a61}
+.sl::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#f3dba0,#b98d33);border:2px solid #fffaf4;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.sl::-moz-range-track{height:48px;border-radius:24px;background:#ecdcb4;border:1px solid #b99a61}
+.sl::-moz-range-thumb{width:48px;height:48px;border-radius:50%;background:#c9a24d;border:2px solid #fffaf4}
+.ar{width:52px;height:52px;border-radius:50%;border:1px solid #b99a61;background:#fffaf4;color:#754c50;font-size:22px;cursor:pointer}
+.pin{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;cursor:pointer;min-width:44px;min-height:44px;transition:transform .3s}
+.tab{min-height:44px;padding:0 14px;border:1px solid #d6bd91;background:transparent;color:#754c50;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif}
+.fk{animation:fk .5s ease-in-out infinite alternate;transform-origin:32px 36px}@keyframes fk{from{transform:scale(1,.94) rotate(-2deg)}to{transform:scale(1.06,1.06) rotate(2deg)}}
+.ts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#68464b;color:#fff8ed;padding:12px 22px;font-size:13px;z-index:60}
+.vc{display:grid;grid-template-columns:1fr 1.15fr;max-width:940px;margin:44px auto 0;background:#fffaf4;border:1px solid #ddc69f;box-shadow:0 20px 60px rgba(120,88,88,.1);text-align:left}
+@media(max-width:800px){.vc{grid-template-columns:1fr}}
+</style>
+</helmet>
+<div class="w">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="rose" viewBox="-50 -50 100 100"><g fill="#f4b6c0" stroke="#d98497" stroke-width="1.2"><ellipse cx="0" cy="-26" rx="15" ry="22"></ellipse><ellipse cx="0" cy="-26" rx="15" ry="22" transform="rotate(72)"></ellipse><ellipse cx="0" cy="-26" rx="15" ry="22" transform="rotate(144)"></ellipse><ellipse cx="0" cy="-26" rx="15" ry="22" transform="rotate(216)"></ellipse><ellipse cx="0" cy="-26" rx="15" ry="22" transform="rotate(288)"></ellipse></g><g fill="#f8cdd4" stroke="#d98497" stroke-width="1"><circle r="17"></circle><path d="M-12 -2 Q0 -16 12 -2 Q0 10 -12 -2Z" fill="#f1a5b3"></path><path d="M-5 0 Q0 -7 5 0 Q0 5 -5 0Z" fill="#e48497"></path></g></symbol>
+<symbol id="leaf" viewBox="0 0 40 80"><path d="M20 0 Q44 40 20 80 Q-4 40 20 0Z" fill="#a9b893"></path><path d="M20 6 V76" stroke="#7f9068" fill="none"></path></symbol>
+<symbol id="cl" viewBox="0 0 220 220"><use href="#leaf" x="70" y="-8" width="40" height="80" transform="rotate(-50 90 40)"></use><use href="#leaf" x="130" y="20" width="40" height="80" transform="rotate(40 150 60)"></use><use href="#leaf" x="20" y="90" width="36" height="72" transform="rotate(-100 38 126)"></use><use href="#rose" x="20" y="20" width="110" height="110"></use><use href="#rose" x="100" y="90" width="84" height="84"></use><use href="#rose" x="10" y="120" width="60" height="60"></use></symbol>
+<symbol id="s0" viewBox="0 0 64 64"><g fill="none" stroke="#a9791f" stroke-width="2"><path d="M8 36 Q32 62 56 36Z"></path><path d="M32 8 Q42 22 32 32 Q22 22 32 8Z" fill="#f6d27a"></path></g></symbol>
+<symbol id="s1" viewBox="0 0 64 64"><g fill="none" stroke="#7a5a1e" stroke-width="2"><path d="M34 8 C54 12 56 40 36 54 C22 62 8 50 16 38 C22 30 34 34 32 42"></path><circle cx="30" cy="22" r="2"></circle><circle cx="40" cy="30" r="2"></circle></g></symbol>
+<symbol id="s2" viewBox="0 0 64 64"><g fill="none" stroke="#a9791f" stroke-width="2"><ellipse cx="32" cy="18" rx="20" ry="8"></ellipse><path d="M12 18 L18 48 Q32 58 46 48 L52 18M20 26 L30 52M44 26 L34 52"></path></g></symbol>
+<symbol id="s3" viewBox="0 0 64 64"><g fill="none" stroke="#a9791f" stroke-width="2"><path d="M10 58 V28 Q10 6 32 6 Q54 6 54 28 V58M20 58 V32M44 58 V32"></path><path d="M32 30 Q24 22 28 18 Q32 16 32 22 Q32 16 36 18 Q40 22 32 30Z" fill="#f1a5b3"></path></g></symbol>
+<symbol id="s4" viewBox="0 0 64 64"><g fill="none" stroke="#a9791f" stroke-width="2"><path d="M10 8 H28 L25 28 Q19 34 13 28Z M19 34 V54 M12 54 H26 M38 8 H56 L53 28 Q47 34 41 28Z M47 34 V54 M40 54 H54"></path></g></symbol>
+<symbol id="s5" viewBox="0 0 64 64"><g fill="none" stroke="#a9791f" stroke-width="2"><circle cx="32" cy="40" r="15"></circle><path d="M24 14 L32 6 L40 14 L32 24Z" fill="#f1a5b3"></path></g></symbol>
+<symbol id="orn" viewBox="0 0 240 24"><g fill="none" stroke="#b58a35" stroke-width="1.4"><path d="M10 12 H96 M144 12 H230"></path><path d="M120 2 L132 12 L120 22 L108 12Z" fill="#f6e4b4"></path><circle cx="100" cy="12" r="2.5"></circle><circle cx="140" cy="12" r="2.5"></circle></g></symbol>
+</defs></svg>
+
+<sc-if value="{{ closed }}" hint-placeholder-val="{{ true }}">
+<section style="min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 40%,#fffaf5,#f4e2dc 65%,#e9c9c3);position:relative;overflow:hidden">
+<sc-for list="{{ petals }}" as="p" hint-placeholder-count="10"><div class="petal" style="{{ p.style }}"></div></sc-for>
+<div class="fr" style="position:relative;width:min(88vw,500px);box-sizing:border-box;padding:56px 26px;text-align:center;box-shadow:0 25px 80px rgba(142,98,98,.18)">
+<svg width="150" height="150" style="position:absolute;top:-50px;left:-50px"><use href="#cl" width="150" height="150"></use></svg>
+<svg width="130" height="130" style="position:absolute;bottom:-46px;right:-46px;transform:rotate(180deg)"><use href="#cl" width="130" height="130"></use></svg>
+<div class="eb">A wedding invitation</div>
+<div class="sf" style="font-size:clamp(3rem,13vw,4.6rem);line-height:.9;color:#754c50;margin:22px 0;font-weight:500">A tale<br>of two hearts</div>
+<div class="sf" style="font-size:19px;font-style:italic;color:#7a696c">With love, joy &amp; the promise of forever</div>
+<div style="width:60px;height:60px;border-radius:50%;margin:24px auto 18px;background:radial-gradient(circle at 35% 30%,#d8b4a7,#9e5e5d 75%);box-shadow:0 4px 10px rgba(112,71,71,.3),inset 0 0 0 2px #e5c5a5;display:flex;align-items:center;justify-content:center;color:#f8e9d7;font-family:'Cormorant Garamond',serif;font-size:20px">S ♡ A</div>
+<button class="bt" onClick="{{ openInvite }}" style="{{ openStyle }}">Open your invitation ✧</button>
+<div class="eb" style="margin-top:24px;font-size:10px">Together with our families</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ opened }}" hint-placeholder-val="{{ false }}">
+<nav class="nav rise" aria-label="Sections">
+<a href="#top" class="sf" style="font-size:26px;font-style:italic;color:#754c50;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">S &amp; A</a>
+<button class="mb" onClick="{{ toggleNav }}" aria-label="Toggle navigation">☰</button>
+<div class="{{ navClass }}"><a href="#welcome" onClick="{{ closeNav }}">The Couple</a><a href="#date" onClick="{{ closeNav }}">The Date</a><a href="#events" onClick="{{ closeNav }}">Celebrations</a><a href="#story" onClick="{{ closeNav }}">Our Story</a><a href="#venue" onClick="{{ closeNav }}">Venue &amp; Map</a></div>
+</nav>
+
+<section id="top" class="sec" style="min-height:92vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#fffaf4,#f8e9e4 58%,#f1dcd5)">
+<div style="position:absolute;inset:22px;border:1px solid rgba(200,173,122,.45);pointer-events:none"></div>
+<sc-for list="{{ petals }}" as="p" hint-placeholder-count="10"><div class="petal" style="{{ p.style }}"></div></sc-for>
+<sc-for list="{{ sparks }}" as="s" hint-placeholder-count="8"><div class="sp" style="{{ s.style }}"></div></sc-for>
+<svg width="190" height="190" style="position:absolute;top:0;left:0"><use href="#cl" width="190" height="190"></use></svg>
+<svg width="190" height="190" style="position:absolute;bottom:0;right:0;transform:rotate(180deg)"><use href="#cl" width="190" height="190"></use></svg>
+<div class="in rise" style="padding:50px 0">
+<div class="eb">Together with our families</div>
+<div class="sc" style="font-size:clamp(2rem,6vw,3.2rem);color:#b97878;margin-top:6px">joyfully invite you to celebrate the wedding of</div>
+<div class="sf" style="font-size:clamp(4rem,15vw,8rem);line-height:.82;color:#754c50;font-weight:500;margin:22px 0">Sapna<span class="sc" style="display:block;font-size:.5em;color:#b99a61;margin:6px">&amp;</span>Ashutosh</div>
+<svg width="240" height="24"><use href="#orn" width="240" height="24"></use></svg>
+<div class="eb" style="margin-top:22px;color:#7a696c">{{ heroDate }}</div>
+<div class="sf" style="font-size:19px;font-style:italic;color:#b97878;margin-top:10px">Samaaj Mandir Hall · Ghansoli, Navi Mumbai</div>
+</div>
+</section>
+
+<section id="welcome" class="sec">
+<div class="in">
+<div class="eb">A celebration of love</div>
+<h2 class="ti">Two families, one beautiful beginning</h2>
+<p class="cp">With the blessings of our families and the warmth of your love, we invite you to join us as two hearts become one.</p>
+<div style="display:flex;justify-content:center;align-items:center;gap:clamp(16px,5vw,60px);margin:40px 0 22px">
+<div class="sf" style="font-size:clamp(2.6rem,8vw,5rem);color:#754c50;line-height:.9">Sapna<div class="eb" style="font-family:'DM Sans';font-size:10px;margin-top:12px">Sapna Patere · The Bride</div></div>
+<div class="sc" style="font-size:3rem;color:#b99a61">&amp;</div>
+<div class="sf" style="font-size:clamp(2.6rem,8vw,5rem);color:#754c50;line-height:.9">Ashutosh<div class="eb" style="font-family:'DM Sans';font-size:10px;margin-top:12px">Ashutosh Sawant · The Groom</div></div>
+</div>
+<div class="sf" style="font-size:20px;font-style:italic;color:#7a696c">Your presence will make our celebration complete.</div>
+</div>
+</section>
+
+<section id="date" class="sec" style="background:linear-gradient(135deg,#f4e1dc,#f8eee7 55%,#f0d9d1)">
+<sc-for list="{{ sparks }}" as="s" hint-placeholder-count="8"><div class="sp" style="{{ s.style }}"></div></sc-for>
+<div class="in" style="max-width:700px">
+<div class="eb">Mark your calendars</div>
+<h2 class="ti">Save the Date</h2>
+<sc-if value="{{ envShow }}" hint-placeholder-val="{{ true }}">
+<div style="text-align:center">
+<div style="position:relative;width:min(340px,86vw);height:230px;margin:10px auto 22px;filter:drop-shadow(0 20px 28px rgba(120,80,80,.22))">
+<div style="position:absolute;inset:0;background:linear-gradient(160deg,#f7e5da,#ecc9bd);border:1px solid #c9a86b"></div>
+<div style="position:absolute;inset:0;clip-path:polygon(0 100%,50% 42%,100% 100%);background:#f3d6ca"></div>
+<div style="{{ flapStyle }}"></div>
+<button onClick="{{ openEnv }}" aria-label="Break the wax seal and open the letter" style="{{ sealStyle }}"><span class="sf" style="font-size:22px;color:#f8e9d7">S ♡ A</span></button>
+</div>
+<div class="sf" style="font-size:20px;font-style:italic;color:#7a696c">A letter awaits you. Tap the wax seal to open.</div>
+</div>
+</sc-if>
+<sc-if value="{{ letterShow }}" hint-placeholder-val="{{ false }}">
+<div class="fr rise" style="{{ cardStyle }};padding:34px 12px 30px">
+<div class="sf" style="font-size:20px;font-style:italic;color:#7a696c;margin-bottom:18px">{{ hint }}</div>
+<div style="display:flex;align-items:flex-end;justify-content:center;gap:4px">
+<sc-for list="{{ diyas }}" as="d" hint-placeholder-count="3">
+<div style="flex:1;min-width:0">
+<div class="sf" style="{{ d.valStyle }}">{{ d.val }}</div>
+<button onClick="{{ d.tap }}" aria-label="{{ d.aria }}" style="min-width:72px;min-height:72px;border:0;background:none;cursor:pointer;padding:0"><svg width="72" height="72" viewBox="0 0 64 64"><g class="fk" style="{{ d.flame }}"><path d="M32 4 Q45 20 32 34 Q19 20 32 4Z" fill="#f6a93c"></path><path d="M32 15 Q39 24 32 32 Q25 24 32 15Z" fill="#fff1b8"></path></g><path d="M5 38 Q32 66 59 38Z" fill="#c98a4b" stroke="#8a5a26" stroke-width="2"></path></svg></button>
+<div class="eb" style="font-size:10px">{{ d.label }}</div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ allLit }}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="margin-top:26px">
+<div class="sf" style="font-size:24px;color:#8a6a2c;letter-spacing:.14em;text-transform:uppercase">Sunday · 12:00 PM</div>
+<div class="eb" style="margin:8px 0 18px;color:#7a696c">Samaaj Mandir Hall · Ghansoli, Navi Mumbai</div>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+<a class="bt bp" href="{{ calUrl }}" target="_blank" rel="noopener">Add to Calendar</a>
+<button class="bt" onClick="{{ closeLetter }}">Close letter</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</section>
+
+<section class="sec">
+<div class="in">
+<div class="eb">The day is drawing near</div>
+<h2 class="ti">Until we say “I do”</h2>
+<div style="display:flex;justify-content:center;gap:clamp(10px,4vw,40px);margin:34px 0 14px">
+<sc-for list="{{ units }}" as="u" hint-placeholder-count="4"><div style="min-width:60px"><div class="sf" style="font-size:clamp(2.6rem,9vw,4.6rem);line-height:1;color:#754c50">{{ u.v }}</div><div class="eb" style="font-size:10px;margin-top:6px">{{ u.l }}</div></div></sc-for>
+</div>
+<p class="cp">{{ cdNote }}</p>
+</div>
+</section>
+
+<section id="events" class="sec" style="background:#f7eae5">
+<div class="in">
+<div class="eb">The wedding festivities</div>
+<h2 class="ti">A celebration in every colour</h2>
+<p class="cp">Swipe or tap through each celebration — five days of colour, music and blessings.</p>
+<div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:26px 0">
+<sc-for list="{{ events }}" as="e" hint-placeholder-count="5"><button class="tab" style="{{ e.tabStyle }}" onClick="{{ e.go }}">{{ e.name }}</button></sc-for>
+</div>
+<div onTouchStart="{{ ts }}" onTouchEnd="{{ te }}" style="max-width:560px;margin:auto">
+<sc-for list="{{ events }}" as="e" hint-placeholder-count="1">
+<sc-if value="{{ e.on }}" hint-placeholder-val="{{ false }}">
+<div class="fr rise" style="{{ e.bg }};position:relative;overflow:hidden;padding:44px 26px 38px;min-height:380px;box-sizing:border-box">
+<svg width="170" height="170" style="position:absolute;top:-34px;right:-34px"><use href="#cl" width="170" height="170"></use></svg>
+<svg width="64" height="64" style="position:relative"><use href="{{ e.icon }}" width="64" height="64"></use></svg>
+<div class="eb" style="margin-top:10px;position:relative">{{ e.num }}</div>
+<div class="sf" style="font-size:clamp(2.4rem,9vw,3.4rem);color:#754c50;position:relative;line-height:1.05;margin:6px 0">{{ e.name }}</div>
+<div class="sf" style="font-size:19px;font-style:italic;color:#7a5a5e;position:relative">{{ e.tag }}</div>
+<div style="width:70px;height:1px;background:#b99a61;margin:18px auto;position:relative"></div>
+<div class="eb" style="position:relative;color:#5a4346">{{ e.date }} · {{ e.time }}</div>
+<div class="sf" style="font-size:20px;margin-top:10px;position:relative">{{ e.venue }}</div>
+<div class="cp" style="font-size:14px;margin-top:10px;position:relative">{{ e.note }}</div>
+<a class="bt" href="#venue" onClick="{{ e.showMap }}" style="margin-top:20px;position:relative">View on map</a>
+</div>
+</sc-if>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:center;align-items:center;gap:18px;margin-top:26px">
+<button class="ar" onClick="{{ prev }}" aria-label="Previous celebration">‹</button>
+<button class="bt" onClick="{{ togglePlay }}" style="min-width:120px">{{ playLabel }}</button>
+<button class="ar" onClick="{{ next }}" aria-label="Next celebration">›</button>
+</div>
+<div style="display:flex;justify-content:center;gap:8px;margin-top:16px">
+<sc-for list="{{ events }}" as="e" hint-placeholder-count="5"><div style="{{ e.dot }}"></div></sc-for>
+</div>
+</div>
+</section>
+
+<section id="story" class="sec">
+<div class="in" style="max-width:860px">
+<div class="eb">A little piece of us</div>
+<h2 class="ti">Our Story</h2>
+<div style="width:min(300px,76vw);aspect-ratio:1;border-radius:50%;margin:34px auto;padding:10px;box-sizing:border-box;border:1px solid #b99a61;outline:1px solid #d6bd91;outline-offset:7px"><div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#f7e4da,#d8aaa2 65%,#b77d7a);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fffaf4"><svg width="80" height="80"><use href="#rose" width="80" height="80"></use></svg><div class="sf" style="font-size:19px;font-style:italic;margin-top:8px">[Add your couple photo]</div></div></div>
+<div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:18px">
+<sc-for list="{{ chapters }}" as="c" hint-placeholder-count="3"><button class="tab" style="{{ c.style }}" onClick="{{ c.tap }}">{{ c.t }}</button></sc-for>
+</div>
+<div class="rise" style="min-height:170px"><div class="sc" style="font-size:2.4rem;color:#b97878">{{ chTitle }}</div><p class="cp" style="margin-top:8px">{{ story }}</p></div>
+</div>
+</section>
+
+<section id="venue" class="sec" style="background:linear-gradient(135deg,#f3e0da,#f9eee8)">
+<div class="in">
+<div class="eb">Join us in celebration</div>
+<h2 class="ti">Venues &amp; Map</h2>
+<p class="cp">Tap a pin to see where each celebration takes place and get directions.</p>
+<div class="vc">
+<div style="padding:34px 28px">
+<div class="eb">{{ vTag }}</div>
+<h3 class="sf" style="font-size:2.3rem;font-weight:500;color:#754c50;margin:10px 0">{{ vName }}</h3>
+<p style="font-size:14px;line-height:1.8;color:#7a696c;margin:0">{{ vAddr }}</p>
+<p style="font-size:14px;line-height:1.8;color:#7a696c;margin:10px 0 0"><span style="color:#8a6a2c">✧</span> Hosts: {{ vHosts }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
+<a class="bt bp" href="{{ dirUrl }}" target="_blank" rel="noopener">Get Directions ↗</a>
+<button class="bt" onClick="{{ copyAddr }}">Copy Address</button>
+<a class="bt" href="{{ mapUrl }}" target="_blank" rel="noopener">Open in Google Maps</a>
+</div>
+</div>
+<div style="position:relative;min-height:340px;background:#ecdcd2;overflow:hidden">
+<svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+<rect width="400" height="340" fill="#f1e4d8"></rect>
+<path d="M-10 250 Q120 200 210 240 T410 190 V340 H-10Z" fill="#dfe6cf"></path>
+<path d="M300 -10 Q260 90 330 170 T400 330 L430 330 V-10Z" fill="#d6e2e6"></path>
+<g stroke="#fffaf4" stroke-width="9" fill="none"><path d="M-10 120 Q100 90 190 130 T410 90"></path><path d="M110 -10 L150 350"></path><path d="M-10 290 L410 250"></path></g>
+<g stroke="#e3cfae" stroke-width="2" fill="none"><path d="M-10 120 Q100 90 190 130 T410 90"></path><path d="M110 -10 L150 350"></path></g>
+<g fill="#d5ddc0"><circle cx="70" cy="200" r="26"></circle><circle cx="250" cy="70" r="20"></circle></g>
+</svg>
+<sc-for list="{{ venues }}" as="v" hint-placeholder-count="3">
+<button class="pin" style="{{ v.pos }}" onClick="{{ v.pick }}" aria-label="{{ v.name }}">
+<svg width="44" height="54" viewBox="0 0 44 54"><path d="M22 52 C6 32 4 24 4 18 A18 18 0 0 1 40 18 C40 24 38 32 22 52Z" fill="{{ v.fill }}" stroke="#fffaf4" stroke-width="2"></path><text x="22" y="24" text-anchor="middle" font-size="16" fill="#fffaf4" font-family="Cormorant Garamond,serif">{{ v.n }}</text></svg>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:22px">
+<sc-for list="{{ venues }}" as="v" hint-placeholder-count="3"><button class="tab" style="{{ v.tabStyle }}" onClick="{{ v.pick }}">{{ v.n }}. {{ v.name }}</button></sc-for>
+</div>
+</div>
+</section>
+
+<section class="sec" style="background:#754f53;color:#fff5eb;padding:110px 7vw">
+<sc-for list="{{ sparks }}" as="s" hint-placeholder-count="8"><div class="sp" style="{{ s.style }}"></div></sc-for>
+<svg width="190" height="190" style="position:absolute;top:0;right:0;transform:scaleX(-1);opacity:.85"><use href="#cl" width="190" height="190"></use></svg>
+<svg width="190" height="190" style="position:absolute;bottom:0;left:0;transform:scaleY(-1);opacity:.85"><use href="#cl" width="190" height="190"></use></svg>
+<div class="in" style="max-width:760px">
+<div class="eb" style="color:#e4c995">With all our love</div>
+<div class="sc" style="font-size:3rem;color:#e9c9b0;margin-top:8px">A promise, a beginning, a forever</div>
+<div class="sf" style="font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.15;font-style:italic;margin:22px 0">We would be honoured by your presence as we begin our forever.</div>
+<div class="sf" style="font-size:clamp(2.6rem,8vw,4.6rem)">Sapna &amp; Ashutosh</div>
+<div class="eb" style="color:#e4c995;margin:12px 0 28px">21 February 2027 · Ghansoli, Navi Mumbai</div>
+<a class="bt" href="{{ rsvpUrl }}" target="_blank" rel="noopener" style="color:#fff5eb;border-color:#e4c995">RSVP on WhatsApp</a>
+<a class="bt" href="#top" style="color:#fff5eb;border-color:#e4c995;margin-left:10px">Back to top</a>
+</div>
+</section>
+<div style="background:#68464b;color:#d9c4b9;text-align:center;padding:20px;font-size:11px;letter-spacing:.15em">MADE WITH LOVE · WE CAN'T WAIT TO CELEBRATE WITH YOU</div>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div class="ts">{{ toastMsg }}</div></sc-if>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":430,"height":7800}}'>
+class Component extends DCLogic {
+  componentDidMount(){ this.tc=0; this.t=setInterval(()=>{ this.tc++; const u={now:Date.now()}; const s=this.state||{}; if(this.tc%6===0 && !s.paused && s.phase==='opened') u.idx=((s.idx||0)+1)%4; this.setState(u); },1000); }
+  componentWillUnmount(){ clearInterval(this.t); }
+  renderVals(){
+    const s=Object.assign({phase:'closed',now:Date.now(),reveal:0,env:0,lit:[false,false,false],idx:0,ch:0,v:0,nav:false,paused:false,toast:''},this.state||{});
+    const mk=n=>Array.from({length:n},(_,i)=>i), pad=n=>String(n).padStart(2,'0');
+    const diff=Math.max(0,new Date('2027-02-21T12:00:00+05:30').getTime()-s.now);
+    const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,sec=Math.floor(diff/1e3)%60;
+    const VEN=[['Rumee Hall','Engagement \u00b7 Sangeet','Koparkhairne, Navi Mumbai, Maharashtra','Engagement and Sangeet','left:70%;top:48%'],['Laxmi Niwas','Haldi','House No. 1664, Hanuman Mandir Road, Kopri Gaon, Sector 26, Vashi, Navi Mumbai 400703','The Haldi ceremony','left:26%;top:76%'],['Samaaj Mandir Hall','Wedding Ceremony','Sadguru, Flat No. 10, Station Road, near D-Mart, Sector 7, Ghansoli, Navi Mumbai 400701','The Wedding Ceremony','left:44%;top:30%']];
+    const V=VEN[s.v], ADDR=V[0]+', '+V[2], q=encodeURIComponent(ADDR);
+    const bgs=['linear-gradient(145deg,#ffe9ef,#f9c4d1)','linear-gradient(145deg,#f4e9f7,#dccaea)','linear-gradient(145deg,#fff6d6,#fde8a8)','linear-gradient(145deg,#f4f8ea,#d9e6c2)','linear-gradient(145deg,#fff6ea,#f6dcc9)','linear-gradient(145deg,#e9f0f7,#c9d9ea)'];
+    const E=[['Engagement','17 Feb \u00b7 Wed','6:00 \u2013 8:00 PM','Two hearts, one promise','Rumee Hall, Koparkhairne','An intimate ring ceremony with family and friends. Festive formal wear.',0,'#s5'],['Sangeet','17 Feb \u00b7 Wed','Time to be announced','One night, a thousand memories','Rumee Hall, Koparkhairne','Music, performances and dancing. Indo-western glam.',0,'#s2'],['Haldi','20 Feb \u00b7 Sat','11:00 AM \u2013 12:30 PM','A morning dipped in sunshine','Laxmi Niwas, Vashi','A joyful ceremony of blessings, marigolds and golden memories. Wear yellow.',1,'#s0'],['Wedding Ceremony','21 Feb \u00b7 Sun','12:00 PM','The beginning of forever','Samaaj Mandir Hall, Ghansoli','Join us as we exchange vows. Traditional attire.',2,'#s3']];
+    const go=i=>()=>this.setState({idx:i});
+    const toast=msg=>{ this.setState({toast:msg}); setTimeout(()=>this.setState({toast:''}),2200); };
+    const events=E.map((e,i)=>({name:e[0],date:e[1],time:e[2],tag:e[3],venue:e[4],note:e[5],icon:e[7],num:'Celebration '+(i+1)+' of 4',on:s.idx===i,bg:'background:'+bgs[i],go:go(i),
+      tabStyle:s.idx===i?'background:#754c50;color:#fff8ed;border-color:#754c50':'',
+      dot:'width:'+(s.idx===i?26:8)+'px;height:8px;border-radius:4px;background:'+(s.idx===i?'#b99a61':'#d9c8b0')+';transition:.3s',
+      showMap:()=>this.setState({v:e[6]})}));
+    const chs=[['Our introduction','Introduced by our families','Our story began the traditional way, with the blessings of our families, who introduced us and believed we would be a good match. Our first meeting was full of nervous smiles and easy conversation.'],['Growing close','A friendship that grew','Over long phone calls, shared chai and meetings with both families, we discovered the same values, the same laughter and a quiet comfort in each other\u2019s company.'],['Forever','Yes, to forever','With the blessings of our elders and hearts full of joy, we said yes. Now we begin our life together, and we would love for you to be part of it.']];
+    let x0=0;
+    return {
+      closed:s.phase==='closed', opened:s.phase==='opened',
+      openStyle:'', openInvite:()=>this.setState({phase:'opened'}),
+      petals:mk(12).map(i=>({style:'left:'+((i*8.3+3)%100)+'%;animation-duration:'+(9+(i%5)*2)+'s;animation-delay:'+(-i*1.3)+'s'})),
+      sparks:mk(10).map(i=>({style:'left:'+((i*37+8)%94)+'%;top:'+((i*23+10)%88)+'%;animation-delay:'+(-i*.6)+'s'})),
+      navClass:'nl'+(s.nav?' show':''), toggleNav:()=>this.setState({nav:!s.nav}), closeNav:()=>this.setState({nav:false}),
+      heroDate:'21 February 2027 · Sunday',
+      envShow:s.env<2, letterShow:s.env===2,
+      flapStyle:'position:absolute;left:0;right:0;top:0;height:58%;background:#e8bfb1;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease,opacity .8s ease;transform:'+(s.env>=1?'rotateX(180deg)':'none')+';opacity:'+(s.env>=1?0:1),
+      sealStyle:'position:absolute;left:50%;top:44%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#d8b4a7,#9e5e5d 75%);box-shadow:0 4px 12px rgba(112,71,71,.4),inset 0 0 0 3px #e5c5a5;transition:transform .6s ease,opacity .6s ease;'+(s.env>=1?'transform:scale(1.6);opacity:0':''),
+      openEnv:()=>{ this.setState({env:1}); setTimeout(()=>this.setState({env:2}),850); },
+      closeLetter:()=>this.setState({env:0,lit:[false,false,false]}),
+      cardStyle:'background:radial-gradient(circle at 50% 70%,rgba(255,214,120,'+(.12+.16*s.lit.filter(Boolean).length)+'),rgba(255,250,244,.85) 75%)',
+      allLit:s.lit.every(Boolean),
+      hint:s.lit.every(Boolean)?'Our day is revealed':'Light the diyas to reveal our day ('+s.lit.filter(Boolean).length+' of 3)',
+      diyas:[['Day','21','21',''],['Month','February','February','2rem'],['Year','2027','2027','2.4rem']].map((d,i)=>({label:d[0],val:s.lit[i]?d[1]:'\u00b7',aria:'Light the diya for the '+d[0].toLowerCase(),
+        valStyle:'font-size:'+(i===0?'clamp(3.4rem,15vw,5.6rem)':d[3])+';line-height:1;min-height:'+(i===0?'1em':'1.2em')+';color:#754c50;margin-bottom:6px;transition:opacity .8s;opacity:'+(s.lit[i]?1:.35),
+        flame:s.lit[i]?'opacity:1':'opacity:0',tap:()=>this.setState({lit:s.lit.map((v,k)=>k===i?true:v)})})),
+      calUrl:'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Sapna & Ashutosh Wedding')+'&dates=20270221T063000Z/20270221T093000Z&location='+encodeURIComponent('Samaaj Mandir Hall, Sadguru, Flat No. 10, Station Road, Sector 7, Ghansoli, Navi Mumbai 400701'),
+      reveal:s.reveal, onSlide:e=>this.setState({reveal:Number(e.target.value)}),
+      revealStyle:'clip-path:inset(0 '+(100-s.reveal)+'% 0 0);opacity:'+(.15+s.reveal/118),
+      units:[{v:pad(d),l:'Days'},{v:pad(h),l:'Hours'},{v:pad(m),l:'Minutes'},{v:pad(sec),l:'Seconds'}],
+      cdNote:diff>0?'A little more time until a lifetime of memories begins.':'Today is the day! Let the celebrations begin.',
+      events, prev:go((s.idx+3)%4), next:go((s.idx+1)%4),
+      togglePlay:()=>this.setState({paused:!s.paused}), playLabel:s.paused?'Play':'Pause',
+      ts:e=>{ x0=e.touches&&e.touches[0]?e.touches[0].clientX:0; this.sx=x0; },
+      te:e=>{ const x1=e.changedTouches&&e.changedTouches[0]?e.changedTouches[0].clientX:0, dx=x1-(this.sx||0); if(Math.abs(dx)>45) this.setState({idx:(s.idx+(dx<0?1:3))%4,paused:true}); },
+      chapters:chs.map((c,i)=>({t:c[0],style:s.ch===i?'background:#754c50;color:#fff8ed;border-color:#754c50':'',tap:()=>this.setState({ch:i})})),
+      chTitle:chs[s.ch][1], story:chs[s.ch][2],
+      venues:VEN.map((v,i)=>({n:i+1,name:v[0].replace('The ',''),pos:v[4]+';z-index:'+(s.v===i?5:1)+(s.v===i?';transform:translate(-50%,-100%) scale(1.25)':''),fill:s.v===i?'#754c50':'#c27b84',pick:()=>this.setState({v:i}),tabStyle:s.v===i?'background:#754c50;color:#fff8ed;border-color:#754c50':''})),
+      vTag:V[1], vName:V[0], vAddr:V[2], vHosts:V[3],
+      dirUrl:'https://www.google.com/maps/dir/?api=1&destination='+q,
+      mapUrl:'https://www.google.com/maps/search/?api=1&query='+q,
+      rsvpUrl:'https://wa.me/910000000000?text='+encodeURIComponent('We will be joining Sapna & Ashutosh\u2019s wedding!'),
+      copyAddr:()=>{ try{ navigator.clipboard.writeText(ADDR).then(()=>toast('Venue address copied'),()=>window.prompt('Copy the address:',ADDR)); }catch(err){ window.prompt('Copy the address:',ADDR); } },
+      toast:!!s.toast, toastMsg:s.toast
+    };
+  }
+}
+</script>
+
+</body>
+</html>
